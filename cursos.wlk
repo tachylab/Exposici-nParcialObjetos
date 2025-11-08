@@ -62,6 +62,6 @@ class CursoEscuelitaNiños inherits CursoBase {
 
 class CursoTerapeutico inherits Curso {
     override method puedeInscribirse(estudiante) {
-        return super(estudiante) and estudiante.DominaAlgunEstiloRelajante()
+        return super(estudiante) and estudiante.dominaAlgunEstiloRelajante()
     }
 }

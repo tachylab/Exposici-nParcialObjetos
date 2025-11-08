@@ -42,7 +42,7 @@ describe "natacion" {
   const jueves = new CursoBase(docente = isa, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso base que tiene a isa como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
   const viernes = new CursoBase(docente = nico, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso base que tiene a nico como docente, el cupo máximo es 3 y tiene inscripto a milena y rodrigo
   const colonia = new CursoEscuelitaNiños(docente = debi, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso escuela de niños que tiene a debi como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
-  const terapeutico = new CursoTerapeutico(docente = mara, cupoMaximo = 3, inscriptos = #{milena, camilo})
+  const rehabilitacion = new CursoTerapeutico(docente = mara, cupoMaximo = 4, inscriptos = #{milena, camilo})
 
   test "curso base (no guardavida)" {  
       assert.notThat(martes.puedeInscribirse(milena))//- milena no puede inscribirse al curso de los martes (porque ya está inscripta)
@@ -86,16 +86,13 @@ describe "natacion" {
 
       }
 
-  // test "terapeutico (docente externo)" {
-  //     // milena no se puede inscribir a la rehabilitacion (ya está inscripta)
-  //     // juana no se puede inscribir a la rehabilitación (no domina ningún estilo relajante)
-  //     // matilda sí se puede inscribir a la rehabilitación 
-  //     // rodrigo sí se puede inscribir a la rehabilitación 
-  //     // inscribir a matilda a la rehabilitación (se puede sin problemas)
-  //     // Ahora si se intenta inscribir a rodrigo estaríamos en un problema porque se llegó al límite de menores de 13 que acepta mara
-  //     // Los inscriptos a la rehabilitación son milena, camilo y matilda
-  // }
-
-
-
+      test "terapeutico (docente externo)" {
+      assert.notThat(rehabilitacion.puedeInscribirse(milena))// milena no se puede inscribir a la rehabilitacion (ya está inscripta)
+      assert.notThat(rehabilitacion.puedeInscribirse(juana))// juana no se puede inscribir a la rehabilitación (no domina ningún estilo relajante)
+      assert.that(rehabilitacion.puedeInscribirse(matilda))// matilda sí se puede inscribir a la rehabilitación 
+      assert.that(rehabilitacion.puedeInscribirse(rodrigo))// rodrigo sí se puede inscribir a la rehabilitación 
+      rehabilitacion.inscribirA(matilda)// inscribir a matilda a la rehabilitación (se puede sin problemas)
+      assert.throwsException({ rehabilitacion.inscribirA(rodrigo) })// Ahora si se intenta inscribir a rodrigo estaríamos en un problema porque se llegó al límite de menores de 13 que acepta mara
+      assert.equals(#{milena, camilo, matilda}, rehabilitacion.inscriptos())// Los inscriptos a la rehabilitación son milena, camilo y matilda
+      }
 }
