@@ -2,13 +2,6 @@ class Estudiante {
     //Atributos
     const edad
     const estilosDominados = #{}
-    //Metodos lookup
-    method edad() {
-        return edad
-    }
-    method estilosDominados() {
-        return estilosDominados
-    }
     //Booleanos
     method dominaElEstilo(estiloConsultado) {
         return estilosDominados.any(
