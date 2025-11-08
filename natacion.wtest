@@ -62,16 +62,17 @@ describe "natacion" {
         assert.equals(#{milena, rodrigo, elias}, jueves.inscriptos())// - Luego de incribir a elías en el curso de los jueves, los inscriptos de dicho curso son milena, rodrigo y elias 
       }
 
-  // test "curso base docente dedicado" {
-  //     // - En el curso de los viernes no se pude inscribir a milena (ya está inscripta)
-  //     // - Pero matilda sí puede ser inscripta en el curso de los viernes
-  //     // - Camilo también puede ser inscripto en el curso de los viernes
-  //     // - Quien no puede ser inscripta en el curso de los viernes es juana (porque no domina el estilo pecho)
-  //     // - Por lo tanto si se intenta inscribir a juana en el curso de los viernes estamos en un problema
-  //     // - Al inscribir a matilda en el curso de los viernes, los nuevos inscriptos de ese curso son milena, rodrigo y matilda
-  //     // - Ahora camilo ya no puede ser inscripto (se completo el cupo)
-  //     // - Si intentás  inscribir a camilo estamos en un problema, porque no se puede
-  // }
+      test "curso base docente dedicado" {
+        assert.notThat(viernes.puedeInscribirse(milena))// - En el curso de los viernes no se pude inscribir a milena (ya está inscripta)
+        assert.that(viernes.puedeInscribirse(matilda))// - Pero matilda sí puede ser inscripta en el curso de los viernes
+        assert.that(viernes.puedeInscribirse(camilo))// - Camilo también puede ser inscripto en el curso de los viernes
+        assert.notThat(viernes.puedeInscribirse(juana))// - Quien no puede ser inscripta en el curso de los viernes es juana (porque no domina el estilo pecho)
+        assert.throwsException({ viernes.inscribirA(juana) })// - Por lo tanto si se intenta inscribir a juana en el curso de los viernes estamos en un problema
+        viernes.inscribirA(matilda)
+        assert.equals(#{milena, rodrigo, matilda}, viernes.inscriptos())// - Al inscribir a matilda en el curso de los viernes, los nuevos inscriptos de ese curso son milena, rodrigo y matilda
+        assert.notThat(viernes.puedeInscribirse(camilo))// - Ahora camilo ya no puede ser inscripto (se completo el cupo)
+        assert.throwsException({ viernes.InscribirA(camilo) })// - Si intentás  inscribir a camilo estamos en un problema, porque no se puede
+      }
 
 //   test "escuela de niños" {
 //       // milena no se puede inscribir en la colonia (ya está inscripta)
