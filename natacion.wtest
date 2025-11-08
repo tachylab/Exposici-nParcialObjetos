@@ -56,10 +56,11 @@ describe "natacion" {
       assert.throwsException({ martes.inscribirA(matilda) })//-Como ahora se completó el curso, camilo ya no puede ser inscripto. 
   }
 
-  // test "curso base (guardavida)" {
-  //     // - En el curso de los jueves sí se puede inscribir elias (no sabe ningún estilo pero isa es guardavida)
-  //     // - Luego de incribir a elías en el curso de los jueves, los inscriptos de dicho curso son milena, rodrigo y elias 
-  // }
+      test "curso base (guardavida)" {
+        assert.that(jueves.puedeInscribirse(elias))//- En el curso de los jueves sí se puede inscribir elias (no sabe ningún estilo pero isa es guardavida)
+        jueves.inscribirA(elias)
+        assert.equals(#{milena, rodrigo, elias}, jueves.inscriptos())// - Luego de incribir a elías en el curso de los jueves, los inscriptos de dicho curso son milena, rodrigo y elias 
+      }
 
   // test "curso base docente dedicado" {
   //     // - En el curso de los viernes no se pude inscribir a milena (ya está inscripta)
