@@ -23,7 +23,7 @@ class DocenteExterno inherits Docente {
         return limiteEstudiantesMenores > curso.cantidadMenoresInscriptos()
     }
     override method puedeDictarClasesAEn(estudiante, curso) {
-        return self.quedanCuposParaMenoresEn(curso)
+        return not estudiante.esMenor() or self.quedanCuposParaMenoresEn(curso)
     }
 }
 
