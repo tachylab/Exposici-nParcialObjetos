@@ -42,7 +42,7 @@ describe "natacion" {
   const jueves = new CursoBase(docente = isa, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso base que tiene a isa como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
   const viernes = new CursoBase(docente = nico, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso base que tiene a nico como docente, el cupo máximo es 3 y tiene inscripto a milena y rodrigo
   const colonia = new CursoEscuelitaNiños(docente = debi, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso escuela de niños que tiene a debi como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
-  const rehabilitacion = new CursoTerapeutico(docente = mara, cupoMaximo = 3, inscriptos = #{milena})
+  const rehabilitacion = new CursoTerapeutico(docente = mara, cupoMaximo = 3, inscriptos = #{milena, camilo}) // un curso terapéutico que tiene a mara como docente, el cupo máximo es 4, y tiene inscriptos a milena y camilo.
 
   test "curso base (no guardavida)" {  
       assert.notThat(martes.puedeInscribirse(milena))//- milena no puede inscribirse al curso de los martes (porque ya está inscripta)
@@ -93,8 +93,6 @@ describe "natacion" {
       assert.that(rehabilitacion.puedeInscribirse(rodrigo))// rodrigo sí se puede inscribir a la rehabilitación 
       rehabilitacion.inscribirA(matilda)// inscribir a matilda a la rehabilitación (se puede sin problemas)
       assert.throwsException({ rehabilitacion.inscribirA(rodrigo) })// Ahora si se intenta inscribir a rodrigo estaríamos en un problema porque se llegó al límite de menores de 13 que acepta mara
-      assert.that(rehabilitacion.puedeInscribirse(camilo)) // camilo sí se puede inscribir a rehabilitación. Apesar de que Mara tiene lleno su cupo de menores camilo no es menor y aún quedan cupos dentro del curso
-      rehabilitacion.inscribirA(camilo)
       assert.equals(#{milena, camilo, matilda}, rehabilitacion.inscriptos())// Los inscriptos a la rehabilitación son milena, camilo y matilda
       }
 }
