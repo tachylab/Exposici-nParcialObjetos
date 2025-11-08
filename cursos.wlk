@@ -4,6 +4,9 @@ class Curso {
     const docente
     const cupoMaximo
     //Metodos Lookup
+    method inscriptos() {
+        return inscriptos
+    }
     method cupoMaximo() {
         return cupoMaximo
     } 
@@ -19,7 +22,7 @@ class Curso {
         return inscriptos.contains(estudiante)
     }
     method hayVacantesDisponibles() {
-        return self.numeroInscriptos() == self.cupoMaximo()
+        return self.numeroInscriptos() != self.cupoMaximo()
     }
     method puedeInscribirse(estudiante) {
         return not self.estaInscrito(estudiante) and

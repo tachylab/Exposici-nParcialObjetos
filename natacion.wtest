@@ -1,4 +1,6 @@
-import natacion.*
+import cursos.*
+import estudiantesYEstilos.*
+import docentes.*
 
 // Aclaraciones!
 //
@@ -24,34 +26,34 @@ import natacion.*
 describe "natacion" {
 
 
-  //const debi = una docente básica que no es guardavida
-  //const isa = un docente básico que sí es guardavida
-  //const nico = un docente dedicado al estilo pecho que no es guardavida
-  //const mara = una docente externa que no es guardavida y acepta hasta 2 estudiantes menores de 13 años por curso
+  const debi = new DocenteBasico(poseeTituloGuardavidas = false) //una docente básica que no es guardavida
+  const isa = new DocenteBasico(poseeTituloGuardavidas = true) //un docente básico que sí es guardavida
+  const nico = new DocenteDedicado(estiloDedicado = pecho, poseeTituloGuardavidas = false) //un docente dedicado al estilo pecho que no es guardavida
+  const mara = new DocenteExterno(limiteEstudiantesMenores = 2, poseeTituloGuardavidas = false)//una docente externa que no es guardavida y acepta hasta 2 estudiantes menores de 13 años por curso
 
-  //const milena = Una estudiante de edad 10 que domina los estilos croll y pecho
-  //const rodrigo = Un estudiante de edad 9 domina los estilos mariposa y pecho
-  //const matilda = Un estudiante de edad 9 que domina los estilos croll y pecho
-  //const elias = Un estudiante de edad 15 que no domina ningún estilo
-  //const camilo = Un estudiante de edad 16 que domina los estilos croll, pecho y espalda
-  //const juana = Una estudiante de edad 16 que domina el estilo croll
+  const milena = new Estudiante(edad = 10, estilosDominados = #{crol, pecho})//Una estudiante de edad 10 que domina los estilos crol y pecho
+  const rodrigo = new Estudiante(edad = 9, estilosDominados = #{mariposa, pecho})//Un estudiante de edad 9 domina los estilos mariposa y pecho
+  const matilda = new Estudiante(edad = 9, estilosDominados = #{crol, pecho}) //Un estudiante de edad 9 que domina los estilos croll y pecho
+  const elias = new Estudiante(edad = 15, estilosDominados = #{}) //Un estudiante de edad 15 que no domina ningún estilo
+  const camilo = new Estudiante(edad = 16, estilosDominados = #{crol, pecho, espalda})//Un estudiante de edad 16 que domina los estilos croll, pecho y espalda
+  const juana = new Estudiante(edad = 16, estilosDominados = #{crol}) //Una estudiante de edad 16 que domina el estilo croll
 
-  // const martes = Un curso base que tiene a debi como docente, el cupo máximo es 3 y tiene como inscriptos a milena y rodrigo
-  // const jueves = Un curso base que tiene a isa como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
-  // const viernes = Un curso base que tiene a nico como docente, el cupo máximo es 3 y tiene inscripto a milena y rodrigo
-  // const colonia = Un curso escuela de niños que tiene a debi como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
- 
-  test "curso base (no guardavida)" {
-      assert.that(true)    
-  //     //- milena no puede inscribirse al curso de los martes (porque ya está inscripta)
-  //     //- En cambio, matilda sí se puede inscribir a los cursos de los martes
-  //     //- camilo también se puede inscribir al curso de los martes
-  //     //- Pero Elías no se puede inscribir al curso de los martes (porque no sabe ningún estilo y debi no es guardavida)
+  const martes = new CursoBase(docente = debi, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso base que tiene a debi como docente, el cupo máximo es 3 y tiene como inscriptos a milena y rodrigo
+  const jueves = new CursoBase(docente = isa, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso base que tiene a isa como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
+  const viernes = new CursoBase(docente = nico, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso base que tiene a nico como docente, el cupo máximo es 3 y tiene inscripto a milena y rodrigo
+  const colonia = new CursoEscuelitaNiños(docente = debi, cupoMaximo = 3, inscriptos = #{milena, rodrigo}) //Un curso escuela de niños que tiene a debi como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
+  const terapeutico = new CursoTerapeutico(docente = mara, cupoMaximo = 3, inscriptos = #{milena, camilo})
 
-  //     //-Al intentar inscribir a elias en el curso de los martes estamos en un problema, porque no se debería permitir
-  //     //-Inscribir a matilda en el curso de los martes (no ocurre ningún problema)
-  //     //-Luego de haber incripto a matilda, los nuevos inscriptos del curso de los martes son milena, rodrigo y matilda
-  //     //-Como ahora se completó el curso, camilo ya no puede ser inscripto. 
+  test "curso base (no guardavida)" {  
+      assert.notThat(martes.puedeInscribirse(milena))//- milena no puede inscribirse al curso de los martes (porque ya está inscripta)
+      assert.that(martes.puedeInscribirse(matilda))//- En cambio, matilda sí se puede inscribir a los cursos de los martes
+      assert.that(martes.puedeInscribirse(camilo))//- camilo también se puede inscribir al curso de los martes
+      assert.notThat(martes.puedeInscribirse(elias))//- Pero Elías no se puede inscribir al curso de los martes (porque no sabe ningún estilo y debi no es guardavida)
+
+      assert.throwsException({ martes.inscribirA(elias) })//-Al intentar inscribir a elias en el curso de los martes estamos en un problema, porque no se debería permitir
+      martes.inscribirA(matilda)//-Inscribir a matilda en el curso de los martes (no ocurre ningún problema)
+      assert.equals(#{milena, rodrigo, matilda}, martes.inscriptos())//-Luego de haber incripto a matilda, los nuevos inscriptos del curso de los martes son milena, rodrigo y matilda
+      assert.throwsException({ martes.inscribirA(matilda) })//-Como ahora se completó el curso, camilo ya no puede ser inscripto. 
   }
 
   // test "curso base (guardavida)" {
