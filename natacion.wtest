@@ -74,17 +74,17 @@ describe "natacion" {
         assert.throwsException({ viernes.InscribirA(camilo) })// - Si intentás  inscribir a camilo estamos en un problema, porque no se puede
       }
 
-//   test "escuela de niños" {
-//       // milena no se puede inscribir en la colonia (ya está inscripta)
-//       // matilda sí se puede inscribir en la colonia 
-//       // camilo no se puede inscribi en la colonia (es muy grande)
-//       // elias no se puede inscribir (no sabe ningún estilo y debi no es guardavida)
-//       // Se intenta inscribir a camilo a la colonia, pero estamos en un problema porque no se puede!
-//       // Se intenta inscribir a elias a la colonia, pero estamos en un problema porque no se puede!
-//       // Se inscribe a matilda a la colonia sin problema
-//       // Los inscriptos a la colonia ahora son milena, rodrigo y matilda
+      test "escuela de niños" {
+      assert.notThat(colonia.puedeInscribirse(milena))// milena no se puede inscribir en la colonia (ya está inscripta)
+      assert.that(colonia.puedeInscribirse(matilda))// matilda sí se puede inscribir en la colonia 
+      assert.notThat(colonia.puedeInscribirse(camilo))// camilo no se puede inscribi en la colonia (es muy grande)
+      assert.notThat(colonia.puedeInscribirse(elias))// elias no se puede inscribir (no sabe ningún estilo y debi no es guardavida)
+      assert.throwsException({ colonia.inscribirA(camilo) })// Se intenta inscribir a camilo a la colonia, pero estamos en un problema porque no se puede!
+      assert.throwsException({ colonia.inscribirA(elias) })// Se intenta inscribir a elias a la colonia, pero estamos en un problema porque no se puede!
+      colonia.inscribirA(matilda)// Se inscribe a matilda a la colonia sin problema
+      assert.equals(#{milena, rodrigo, matilda}, colonia.inscriptos())// Los inscriptos a la colonia ahora son milena, rodrigo y matilda
 
-//  }
+      }
 
   // test "terapeutico (docente externo)" {
   //     // milena no se puede inscribir a la rehabilitacion (ya está inscripta)
