@@ -19,26 +19,31 @@ class Estudiante {
 }
 
 //Estilos
-object crol {
-    method esRelajante() {
+
+class Estilo {
+    method esRelajante()
+}
+
+object crol inherits Estilo {
+    override method esRelajante() {
         return false
     }
 }
 
-object pecho {
-    method esRelajante() {
+object pecho inherits Estilo {
+    override method esRelajante() {
         return true
     }
 }
 
-object espalda {
-    method esRelajante() {
+object espalda inherits Estilo {
+    override method esRelajante() {
         return true
     }
 }
 
-object mariposa {
-    method esRelajante() {
+object mariposa inherits Estilo {
+    override method esRelajante() {
         return false
     }
 }

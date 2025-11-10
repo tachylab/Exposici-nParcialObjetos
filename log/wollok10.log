@@ -2272,3 +2272,24 @@
 {"level":"info","message":"⌛ Validating natacion.wtest","timeElapsed":113,"timestamp":"2025-11-08T20:20:08.127Z"}
 {"level":"info","message":"⌛ Validating natacion.wtest","timeElapsed":113,"timestamp":"2025-11-08T20:20:08.578Z"}
 {"level":"info","message":"🧪 Test runner executed on c:\\Users\\Usuario\\Desktop\\Uni\\Programación con Objetos I\\2025c2s2-parcial-parte-domiciliaria-tachylab","result":{"errored":0,"failed":0,"ok":1},"testsFailed":[],"timeElapsed":503,"timestamp":"2025-11-08T20:20:15.361Z"}
+{"level":"info","message":"⌛ Building environment","timeElapsed":293,"timestamp":"2025-11-08T20:20:18.092Z"}
+{"level":"info","message":"⌛ Validating natacion.wtest","timeElapsed":135,"timestamp":"2025-11-08T20:20:18.228Z"}
+{"level":"info","message":"⌛ Validating estudiantesYEstilos.wlk","timeElapsed":101,"timestamp":"2025-11-08T20:20:18.329Z"}
+{"level":"info","message":"⌛ Building environment","timeElapsed":864,"timestamp":"2025-11-08T23:59:01.012Z"}
+{"level":"info","message":"⌛ Building environment","timeElapsed":309,"timestamp":"2025-11-08T23:59:01.358Z"}
+{"level":"info","message":"⌛ Building environment","timeElapsed":249,"timestamp":"2025-11-08T23:59:03.566Z"}
+{"level":"info","message":"⌛ Building environment","timeElapsed":134,"timestamp":"2025-11-08T23:59:04.130Z"}
+{"level":"info","message":"⌛ Building environment","timeElapsed":245,"timestamp":"2025-11-08T23:59:04.379Z"}
+{"level":"info","message":"⌛ Validating natacion.wtest","timeElapsed":529,"timestamp":"2025-11-08T23:59:04.910Z"}
+{"level":"info","message":"⌛ Building environment","timeElapsed":239,"timestamp":"2025-11-08T23:59:05.177Z"}
+{"level":"info","message":"⌛ Validating estudiantesYEstilos.wlk","timeElapsed":547,"timestamp":"2025-11-08T23:59:05.863Z"}
+{"level":"info","message":"⌛ Validating docentes.wlk","timeElapsed":432,"timestamp":"2025-11-08T23:59:06.306Z"}
+{"level":"info","message":"⌛ Validating cursos.wlk","timeElapsed":376,"timestamp":"2025-11-08T23:59:06.687Z"}
+{"level":"info","message":"⌛ Validating natacion.wtest","timeElapsed":236,"timestamp":"2025-11-08T23:59:06.923Z"}
+{"level":"info","message":"⌛ Validating estudiantesYEstilos.wlk","timeElapsed":154,"timestamp":"2025-11-08T23:59:07.101Z"}
+{"level":"info","message":"⌛ Validating docentes.wlk","timeElapsed":187,"timestamp":"2025-11-08T23:59:07.288Z"}
+{"level":"info","message":"⌛ Validating cursos.wlk","timeElapsed":187,"timestamp":"2025-11-08T23:59:07.476Z"}
+{"level":"info","message":"⌛ Building environment","timeElapsed":262,"timestamp":"2025-11-08T23:59:07.870Z"}
+{"level":"info","message":"⌛ Validating natacion.wtest","timeElapsed":162,"timestamp":"2025-11-08T23:59:08.064Z"}
+{"level":"info","message":"⌛ Validating estudiantesYEstilos.wlk","timeElapsed":132,"timestamp":"2025-11-08T23:59:08.203Z"}
+{"level":"info","message":"⌛ Validating docentes.wlk","timeElapsed":101,"timestamp":"2025-11-08T23:59:08.306Z"}
